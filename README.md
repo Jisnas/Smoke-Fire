@@ -241,4 +241,25 @@ if results:
     display(Image(filename=temp_output_path))
 else:
     print("No results object found.")
+
+
+
+
+
+
+
+
+
+
+
+
+from ultralytics import YOLO
+
+if _name_ == '_main_':
+    print('Starting YOLO camera test...')
+    # use integer camera index (0) not a string '0'
+    model = YOLO('best(1).pt')
+    # Do a simple non-streaming prediction which opens a window using OpenCV
+    model.predict(source=0, show=True, conf=0.2)
+    print('model.predict finished')
     
